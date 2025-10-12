@@ -1,9 +1,17 @@
 import Calculator from "@/components/Calculator";
+import { Box } from "@mui/material";
 
 export default function Home() {
   return (
-    <main className="flex min-h-screen flex-col items-center justify-center p-24 bg-gray-900">
+    <Box
+      sx={{
+        display: 'flex',
+        flexDirection: 'column',
+        alignItems: 'center',
+        justifyContent: 'center',
+      }}
+    >
       <Calculator />
-    </main>
+    </Box>
   );
 }
