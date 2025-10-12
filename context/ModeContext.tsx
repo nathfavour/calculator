@@ -1,6 +1,6 @@
 "use client";
 
-import React, 'react';
+import React from 'react';
 
 type Mode = 'basic' | 'scientific' | 'programmer';
 

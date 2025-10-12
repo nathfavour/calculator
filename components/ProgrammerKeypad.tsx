@@ -19,7 +19,7 @@ const ProgrammerKeypad: React.FC<ProgrammerKeypadProps> = ({ onButtonClick }) =>
   return (
     <div className="grid grid-cols-4 gap-2">
       {buttons.map((btn) => (
-        <Button key={btn} value={btn} onClick={onButtonClick} />
+        <Button key={btn} label={btn} onClick={() => onButtonClick(btn)} />
       ))}
     </div>
   );
