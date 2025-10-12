@@ -1,12 +1,12 @@
 "use client";
 
 import React, { useState } from "react";
-import { Box, CssBaseline, ThemeProvider, Toolbar } from "@mui/material";
-import theme from "../theme";
+import { Box, Toolbar } from "@mui/material";
 import Sidebar from "@/components/Sidebar";
 import BottomBar from "@/components/BottomBar";
 import Header from "@/components/Header";
 import { ModeContext } from "@/context/ModeContext";
+import ThemeRegistry from "@/app/ThemeRegistry";
 
 interface LayoutWrapperProps {
     children: React.ReactNode;
@@ -23,8 +23,7 @@ export default function LayoutWrapper({ children }: LayoutWrapperProps) {
 
     return (
         <ModeContext.Provider value={{ mode, setMode }}>
-            <ThemeProvider theme={theme}>
-                <CssBaseline />
+            <ThemeRegistry>
                 <Box sx={{ display: 'flex' }}>
                     <Header drawerWidth={drawerWidth} handleDrawerToggle={handleDrawerToggle} />
                     <Sidebar drawerWidth={drawerWidth} mobileOpen={mobileOpen} handleDrawerToggle={handleDrawerToggle} />
@@ -37,7 +36,7 @@ export default function LayoutWrapper({ children }: LayoutWrapperProps) {
                     </Box>
                     <BottomBar />
                 </Box>
-            </ThemeProvider>
+            </ThemeRegistry>
         </ModeContext.Provider>
     );
 }
